@@ -1,0 +1,13 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+.env
