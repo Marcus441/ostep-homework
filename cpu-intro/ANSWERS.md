@@ -145,3 +145,32 @@ completed, it will go to ready, and then be blocked while PID 3 finishes.
 Finally then PID 0 will be done.
 This is ideal as often it is better to be keeping an I/O task ready for as
 little as possible such that the CPU is idle for as little as possible
+
+8. Now run with some randomly generated processes: -s 1 -l 3:50,3:50
+   or -s 2 -l 3:50,3:50 or -s 3 -l 3:50,3:50. See if you can
+   predict how the trace will turn out. What happens when you use
+   the flag -I IO RUN IMMEDIATE vs. -I IO RUN LATER? What hap-
+   pens when you use -S SWITCH ON IO vs. -S SWITCH ON END?
+
+   | Time | PID: 0  | PID: 1  | CPU | IOs |
+   | ---- | ------- | ------- | --- | --- |
+   | 1    | Run:cpu | Ready   | 1   | 0   |
+   | 2    | Run:io  | Ready   | 1   | 0   |
+   | 3    | Blocked | Running | 1   | 1   |
+   | 4    | Blocked | Running | 1   | 1   |
+   | 5    | Blocked | Running | 1   | 1   |
+   | 6    | Blocked | Done    | 0   | 1   |
+   | 7    | Blocked | Done    | 0   | 1   |
+   | 8    | Done:io | Done    | 1   | 0   |
+   | 9    | Run:io  | Done    | 1   | 0   |
+   | 10   | Blocked | Done    | 0   | 1   |
+   | 11   | Blocked | Done    | 0   | 1   |
+   | 12   | Blocked | Done    | 0   | 1   |
+   | 13   | Blocked | Done    | 0   | 1   |
+   | 14   | Blocked | Done    | 0   | 1   |
+   | 15   | Done:io | Done    | 1   | 0   |
+
+   For this trace, if IO_RUN_IMMEDIATE was on, same with IO_RUN_LATER and
+   SWITCH_ON_IO, then there would be no difference, but for SWITCH_ON_END,
+   The trace would be extended by 3 cycles as PID 0 would be finishing the
+   IO tasks until PID 1 can be scheduled
